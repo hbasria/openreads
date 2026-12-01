@@ -196,7 +196,11 @@ class BookCubit extends Cubit {
     Book book, {
     Uint8List? cover,
     BuildContext? context,
+    bool touch = true,
   }) async {
+    // dateModified tells BookWyrm sync which side changed last, so every
+    // user edit (status, rating, trash…) counts as a modification.
+    if (touch) book = book.copyWith(dateModified: DateTime.now());
     repository.updateBook(book);
     await _saveCoverToStorage(book.id!, cover);
 
@@ -373,10 +377,13 @@ class BookCubit extends Cubit {
 
     final blurHash = await createBlurHash(cover);
 
-    await bookCubit.updateBook(book.copyWith(
-      hasCover: true,
-      blurHash: blurHash,
-    ));
+    await bookCubit.updateBook(
+      book.copyWith(
+        hasCover: true,
+        blurHash: blurHash,
+      ),
+      touch: false,
+    );
 
     return true;
   }
