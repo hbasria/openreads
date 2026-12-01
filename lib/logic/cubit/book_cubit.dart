@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -17,6 +18,10 @@ import 'package:openreads/core/helpers/helpers.dart';
 import 'package:openreads/core/constants/enums/enums.dart';
 
 class BookCubit extends Cubit {
+  /// Fires after the user adds, edits or deletes books (not after a sync
+  /// writes them), so an optional BookWyrm auto-sync can follow.
+  static final localEdits = StreamController<void>.broadcast();
+
   final Repository repository = Repository();
 
   final BehaviorSubject<List<Book>> _booksFetcher =
@@ -161,6 +166,7 @@ class BookCubit extends Cubit {
     Uint8List? cover,
   }) async {
     final bookID = await repository.insertBook(book);
+    localEdits.add(null);
 
     await _saveCoverToStorage(bookID, cover);
 
@@ -178,6 +184,7 @@ class BookCubit extends Cubit {
       final id = await repository.insertBook(book);
       importedBookIDs.add(id);
     }
+    localEdits.add(null);
 
     getAllBooksByStatus();
     getAllBooks();
@@ -200,7 +207,10 @@ class BookCubit extends Cubit {
   }) async {
     // dateModified tells BookWyrm sync which side changed last, so every
     // user edit (status, rating, trash…) counts as a modification.
-    if (touch) book = book.copyWith(dateModified: DateTime.now());
+    if (touch) {
+      book = book.copyWith(dateModified: DateTime.now());
+      localEdits.add(null);
+    }
     repository.updateBook(book);
     await _saveCoverToStorage(book.id!, cover);
 
@@ -230,7 +240,8 @@ class BookCubit extends Cubit {
   }
 
   deleteBook(int id) async {
-    repository.deleteBook(id);
+    await repository.deleteBook(id);
+    localEdits.add(null);
     getAllBooksByStatus();
     getAllBooks();
   }
