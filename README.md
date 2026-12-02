@@ -6,6 +6,21 @@
 
 # Openreads
 
+> [!NOTE]
+> **This is a fork of [mateusz-bak/openreads](https://github.com/mateusz-bak/openreads)
+> with optional two-way sync with [BookWyrm](https://joinbookwyrm.com).**
+> Upstream did not take the feature ([issue #979](https://github.com/mateusz-bak/openreads/issues/979),
+> [PR #980](https://github.com/mateusz-bak/openreads/pull/980)), because BookWyrm itself has no
+> client API yet. The API lives in our BookWyrm fork,
+> [hbasria/bookwyrm](https://github.com/hbasria/bookwyrm) (branch `client-api`), and runs on
+> [bookwyrm.tr](https://bookwyrm.tr).
+>
+> Until BookWyrm or Openreads ships this upstream, this fork follows upstream `master` and adds
+> only the BookWyrm sync commits on top of it. Everything else (features, fixes, translations,
+> releases, issues) belongs to the original project: if you do not need BookWyrm sync, use
+> [mateusz-bak/openreads](https://github.com/mateusz-bak/openreads).
+> How the sync works: [doc/bookwyrm-sync.md](doc/bookwyrm-sync.md).
+
 
 <p align='center'>  
  <img src='doc/github/github-banner.png' width='100%'/>
