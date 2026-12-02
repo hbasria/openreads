@@ -20,6 +20,9 @@
 > releases, issues) belongs to the original project: if you do not need BookWyrm sync, use
 > [mateusz-bak/openreads](https://github.com/mateusz-bak/openreads).
 > How the sync works: [doc/bookwyrm-sync.md](doc/bookwyrm-sync.md).
+>
+> Branches: `master` mirrors upstream · `bookwyrm` (default) upstream `master` plus the
+> BookWyrm sync.
 
 
 <p align='center'>  
