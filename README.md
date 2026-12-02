@@ -6,24 +6,6 @@
 
 # Openreads
 
-> [!NOTE]
-> **This is a fork of [mateusz-bak/openreads](https://github.com/mateusz-bak/openreads)
-> with optional two-way sync with [BookWyrm](https://joinbookwyrm.com).**
-> Upstream did not take the feature ([issue #979](https://github.com/mateusz-bak/openreads/issues/979),
-> [PR #980](https://github.com/mateusz-bak/openreads/pull/980)), because BookWyrm itself has no
-> client API yet. The API lives in our BookWyrm fork,
-> [hbasria/bookwyrm](https://github.com/hbasria/bookwyrm) (branch `client-api`), and runs on
-> [bookwyrm.tr](https://bookwyrm.tr).
->
-> Until BookWyrm or Openreads ships this upstream, this fork follows upstream `master` and adds
-> only the BookWyrm sync commits on top of it. Everything else (features, fixes, translations,
-> releases, issues) belongs to the original project: if you do not need BookWyrm sync, use
-> [mateusz-bak/openreads](https://github.com/mateusz-bak/openreads).
-> How the sync works: [doc/bookwyrm-sync.md](doc/bookwyrm-sync.md).
->
-> Branches: `master` mirrors upstream · `bookwyrm` (default) upstream `master` plus the
-> BookWyrm sync.
-
 
 <p align='center'>  
  <img src='doc/github/github-banner.png' width='100%'/>
@@ -71,7 +53,7 @@ You can use custom tags and filter through them.
 
 ## Linux
 Download `openreads-<version>-linux-x64.tar.gz` from the [latest release](https://github.com/mateusz-bak/openreads/releases/latest), unpack it and run `openreads/openreads`.
-It needs GTK 3, SQLite, libsecret and WebKitGTK: `libgtk-3-0`, `libsqlite3-dev`, `libsecret-1-0` and `libwebkit2gtk-4.1-0` on Debian/Ubuntu, `gtk3`, `sqlite-devel`, `libsecret` and `webkit2gtk4.1` on Fedora, `gtk3`, `sqlite`, `libsecret` and `webkit2gtk-4.1` on Arch.
+It needs GTK 3 and SQLite: `libgtk-3-0` and `libsqlite3-dev` on Debian/Ubuntu, `gtk3` and `sqlite-devel` on Fedora, `gtk3` and `sqlite` on Arch.
 
 ## 🤝 Contributing
 

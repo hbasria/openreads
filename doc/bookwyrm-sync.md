@@ -23,6 +23,11 @@ in `docs/api.md` there); `https://bookwyrm.tr` does.
 **Sign out** revokes the tokens on the server and forgets which local book is
 which BookWyrm edition. Books stay on both sides.
 
+On Linux the new plugins need libsecret and WebKitGTK: `libsecret-1-0` and
+`libwebkit2gtk-4.1-0` at runtime (`libsecret-1-dev`, `libwebkit2gtk-4.1-dev`
+to build) on Debian/Ubuntu, `libsecret` and `webkit2gtk4.1` on Fedora,
+`libsecret` and `webkit2gtk-4.1` on Arch.
+
 Sign-in works on Android and iOS. Linux and Windows would need a localhost
 redirect, which is not registered yet.
 
